@@ -1,14 +1,83 @@
 #include "CPU.h"
 
-#include <regex>
-
 #include "../memory/Bus.h"
 #include "../debug/Debugger.h"
 
-CPU::CPU(Bus& memoryBus, Debugger& debugger)
-    : memoryBus(memoryBus), debugger(debugger)
-{
+namespace {
+bool conditionPassed(uint8_t opcode, bool zero, bool carry) {
+    switch (opcode) {
+        case 0x20: case 0xC0: case 0xC2: case 0xC4: return !zero; // NZ
+        case 0x28: case 0xC8: case 0xCA: case 0xCC: return zero;  // Z
+        case 0x30: case 0xD0: case 0xD2: case 0xD4: return !carry; // NC
+        case 0x38: case 0xD8: case 0xDA: case 0xDC: return carry;  // C
+        default: return false;
+    }
 }
+
+uint8_t instructionCycles(uint8_t opcode, uint8_t cbOpcode, bool branchTaken) {
+    // timings are in M-cycles (each M-cycle is four T-cycles)
+    if (opcode == 0xCB) {
+        if ((cbOpcode & 0x07) != 0x06) {
+            return 2;
+        }
+        return cbOpcode >= 0x40 && cbOpcode <= 0x7F ? 3 : 4;
+    }
+
+    if (opcode >= 0x40 && opcode <= 0x7F) {
+        return opcode == 0x76 ? 1 : (((opcode & 7) == 6 || ((opcode >> 3) & 7) == 6) ? 2 : 1);
+    }
+    if (opcode >= 0x80 && opcode <= 0xBF) {
+        return (opcode & 7) == 6 ? 2 : 1;
+    }
+    if (opcode <= 0x3F) {
+        const uint8_t y = (opcode >> 3) & 7;
+        const uint8_t z = opcode & 7;
+        const uint8_t q = y & 1;
+        switch (z) {
+            case 0:
+                if (y == 0) return 1;
+                if (y == 1) return 5;
+                if (y == 2) return 2; // STOP
+                if (y == 3) return 3; // JR
+                return branchTaken ? 3 : 2;
+            case 1: return q ? 2 : 3;
+            case 2: return 2;
+            case 3: return 2;
+            case 4: case 5: return y == 6 ? 3 : 1;
+            case 6: return y == 6 ? 3 : 2;
+            case 7: return 1;
+            default: return 1;
+        }
+    }
+
+    switch (opcode) {
+        case 0xC0: case 0xC8: case 0xD0: case 0xD8: return branchTaken ? 5 : 2;
+        case 0xC1: case 0xD1: case 0xE1: case 0xF1: return 3;
+        case 0xC2: case 0xCA: case 0xD2: case 0xDA: return branchTaken ? 4 : 3;
+        case 0xC3: return 4;
+        case 0xC4: case 0xCC: case 0xD4: case 0xDC: return branchTaken ? 6 : 3;
+        case 0xC5: case 0xD5: case 0xE5: case 0xF5: return 4;
+        case 0xC6: case 0xCE: case 0xD6: case 0xDE:
+        case 0xE6: case 0xEE: case 0xF6: case 0xFE: return 2;
+        case 0xC7: case 0xCF: case 0xD7: case 0xDF:
+        case 0xE7: case 0xEF: case 0xF7: case 0xFF: return 4;
+        case 0xC9: case 0xD9: return 4;
+        case 0xCD: return 6;
+        case 0xE0: case 0xF0: return 3;
+        case 0xE2: case 0xF2: return 2;
+        case 0xE8: return 4;
+        case 0xE9: return 1;
+        case 0xEA: case 0xFA: return 4;
+        case 0xF8: return 3;
+        case 0xF9: return 2;
+        default:
+            if ((opcode & 0xC7) == 0x06) return 2;
+            return 1;
+    }
+}
+}
+
+CPU::CPU(Bus& memoryBus, Debugger& debugger) : memoryBus(memoryBus), debugger(debugger){}
 
 void CPU::inc(uint8_t& reg) {
     uint8_t reg_old = reg;
@@ -1004,8 +1073,43 @@ void CPU::exec_CB(uint8_t operation) {
 
 void CPU::step()
 {
+    const uint8_t interruptEnable = memoryBus.read(0xFFFF);
+    const uint8_t interruptFlags = memoryBus.read(0xFF0F);
+    const uint8_t pendingInterrupts = interruptEnable & interruptFlags & 0x1F;
+
+    if ((halted || stopped) && pendingInterrupts == 0) {
+        ++cycles;
+        return;
+    }
+    if (pendingInterrupts != 0) {
+        halted = false;
+        stopped = false;
+        if (ime) {
+            uint8_t bit = 0;
+            while ((pendingInterrupts & (1u << bit)) == 0) ++bit;
+            ime = false;
+            imeEnableDelay = 0;
+            memoryBus.write(0xFF0F, interruptFlags & ~(1u << bit));
+            SP--;
+            memoryBus.write(SP, PC >> 8);
+            SP--;
+            memoryBus.write(SP, PC & 0xFF);
+            PC = static_cast<uint16_t>(0x0040 + bit * 8);
+            cycles += 5;
+            return;
+        }
+    }
+
     uint8_t operation = memoryBus.read(PC);
     debugger.logOperation(PC, operation);
+
+    const bool branchTaken = conditionPassed(operation, getflag_Z(), getflag_C());
+    const uint8_t cbOperation = operation == 0xCB ? memoryBus.read(haltBug ? PC : static_cast<uint16_t>(PC + 1)) : 0;
+    const uint8_t elapsedCycles = instructionCycles(operation, cbOperation, branchTaken);
+    if (haltBug) {
+        PC--;
+        haltBug = false;
+    }
 
     switch (operation) {
         case 0x00: // NOP
@@ -1097,8 +1201,8 @@ void CPU::step()
         }
         case 0x10: // STOP n8
             PC++;
-            // TODO: stop CPU
             PC++;
+            stopped = true;
             break;
         case 0x11: // LD DE,n16
             PC++;
@@ -1597,7 +1701,10 @@ void CPU::step()
             PC++;
             break;
         case 0x76: // HALT
-            // TODO: implement halting
+            if (!ime && (memoryBus.read(0xFFFF) & memoryBus.read(0xFF0F) & 0x1F) != 0)
+                haltBug = true;
+            else
+                halted = true;
             PC++;
             break;
         case 0x77: // LD [HL],A
@@ -2027,7 +2134,7 @@ void CPU::step()
         }
         case 0xCB: // PREFIX
             PC++;
-            exec_CB(memoryBus.read(PC));
+            exec_CB(cbOperation);
             PC++;
             break;
         case 0xCC: { // CALL Z n16
@@ -2169,9 +2276,14 @@ void CPU::step()
             }
             break;
         }
-        case 0xD9: // RETI
-            // TODO: implement interrupts
+        case 0xD9: { // RETI
+            uint8_t lo = memoryBus.read(SP++);
+            uint8_t hi = memoryBus.read(SP++);
+            PC = (hi << 8) | lo;
+            ime = true;
+            imeEnableDelay = 0;
             break;
+        }
         case 0xDA: { // JP C n16
             PC++;
             uint8_t lo = memoryBus.read(PC);
@@ -2344,7 +2456,8 @@ void CPU::step()
             PC++;
             break;
         case 0xF3: { // DI
-            // TODO: implement interrupts
+            ime = false;
+            imeEnableDelay = 0;
             PC++;
             break;
         }
@@ -2400,7 +2513,8 @@ void CPU::step()
             break;
         }
         case 0xFB: // EI
-            // TODO: implement interrupts
+            imeEnableDelay = 2;
+            PC++;
             break;
         case 0xFC: // no operation listed
             PC++;
@@ -2428,4 +2542,8 @@ void CPU::step()
             PC++;
             break;
     }
+
+    cycles += elapsedCycles;
+    if (imeEnableDelay > 0 && --imeEnableDelay == 0)
+        ime = true;
 }

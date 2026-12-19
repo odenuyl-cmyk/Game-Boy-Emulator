@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include "../memory/Bus.h"
 
 class Debugger;
@@ -9,6 +10,9 @@ public:
 
     void step();
     void exec_CB(uint8_t operation);
+
+    // Total elapsed Game Boy machine cycles (M-cycles; one M-cycle is 4 T-cycles).
+    [[nodiscard]] uint64_t getCycles() const { return cycles; }
 
     // default register functions
     [[nodiscard]] uint8_t getA() const {
@@ -158,4 +162,11 @@ private:
 
     uint16_t PC = 0;
     uint16_t SP = 0;
+
+    uint64_t cycles = 0;
+    bool ime = false;
+    uint8_t imeEnableDelay = 0;
+    bool halted = false;
+    bool stopped = false;
+    bool haltBug = false;
 };

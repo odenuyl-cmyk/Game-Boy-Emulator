@@ -28,5 +28,6 @@ void Debugger::dumpCPU(const CPU& cpu)
 
     std::cout
         << "PC:" << "0x" << std::setw(4) << cpu.getPC() << "  "
-        << "SP:" << "0x" << std::setw(4) << cpu.getSP() << '\n';
+        << "SP:" << "0x" << std::setw(4) << cpu.getSP() << "  "
+        << "M-cycles:" << std::dec << cpu.getCycles() << '\n';
 }
