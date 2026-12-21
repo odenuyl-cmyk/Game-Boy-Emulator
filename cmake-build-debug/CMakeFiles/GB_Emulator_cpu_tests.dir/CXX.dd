@@ -1,0 +1,9 @@
+ninja_dyndep_version = 1.0
+build CMakeFiles\GB_Emulator_cpu_tests.dir\tests\CPU_tests.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\cpu\CPU.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\debug\Debugger.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\memory\Bus.cpp.obj: dyndep
+

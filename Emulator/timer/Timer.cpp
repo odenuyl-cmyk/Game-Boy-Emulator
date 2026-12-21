@@ -1,5 +1,6 @@
-//
-// Created by toogo on 7/23/2026.
-//
-
 #include "Timer.h"
+
+uint8_t Timer::readRegister(uint16_t address) {
+
+
+}

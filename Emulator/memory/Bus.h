@@ -1,6 +1,8 @@
 #pragma once
 #include <array>
 #include <cstdint>
+#include "../joypad/Joypad.h"
+#include "../timer/Timer.h"
 
 enum class MemoryType : uint8_t {
     ROM0 = 0,
@@ -21,6 +23,8 @@ class Bus {
 public:
     uint8_t read(uint16_t address);
     void write(uint16_t address, uint8_t value);
+    Joypad joypad;
+    Timer timer;
 
 private:
     static MemoryType getMemoryType(uint16_t address);

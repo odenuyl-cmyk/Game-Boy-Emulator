@@ -42,6 +42,10 @@ MemoryType Bus::getMemoryType(uint16_t address) {
 }
 
 uint8_t Bus::read(uint16_t address) {
+    if (address == 0xFF00) {
+        return joypad.readRegister();
+    }
+
     switch (getMemoryType(address)) {
         case MemoryType::ROM0:
             return ROM0[address];
@@ -74,6 +78,11 @@ uint8_t Bus::read(uint16_t address) {
 }
 
 void Bus::write(uint16_t address, uint8_t value) {
+    if (address == 0xFF00) {
+        joypad.writeRegister(value);
+        return;
+    }
+
     switch (getMemoryType(address)) {
         case MemoryType::ROM0:
             ROM0[address] = value;

@@ -47,3 +47,14 @@ add_executable(GB_Emulator
         Emulator/timer/Timer.h
         Emulator/cartridge/Cartridge.cpp
         Emulator/cartridge/Cartridge.h)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(GB_Emulator_cpu_tests
+            tests/CPU_tests.cpp
+            Emulator/cpu/CPU.cpp
+            Emulator/debug/Debugger.cpp
+            Emulator/joypad/Joypad.cpp
+            Emulator/memory/Bus.cpp)
+    add_test(NAME GB_Emulator_cpu_tests COMMAND GB_Emulator_cpu_tests)
+endif()
