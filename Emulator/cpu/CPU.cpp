@@ -184,7 +184,7 @@ void CPU::CB_BIT(uint8_t bitNum, uint8_t &reg) {
 
 void CPU::CB_RL(uint8_t &reg) {
     bool bit7 = !!(reg & (1 << 7));
-    reg = (reg << 1) | getflag_C();
+    reg = static_cast<uint8_t>((reg << 1) | static_cast<uint8_t>(getflag_C()));
     setflag_Z(reg == 0);
     setflag_N(false);
     setflag_H(false);
@@ -193,7 +193,7 @@ void CPU::CB_RL(uint8_t &reg) {
 
 void CPU::CB_RLC(uint8_t &reg) {
     bool bit7 = !!(reg & (1 << 7));
-    reg = (reg << 1) | bit7;
+    reg = static_cast<uint8_t>((reg << 1) | static_cast<uint8_t>(bit7));
     setflag_Z(reg == 0);
     setflag_N(false);
     setflag_H(false);
@@ -1234,7 +1234,7 @@ void CPU::step()
             break;
         case 0x17: { // RLA
             bool old_bit7 = A & 0x80;
-            A = (A << 1) | (getflag_C());
+            A = static_cast<uint8_t>((A << 1) | static_cast<uint8_t>(getflag_C()));
             setflag_Z(false);
             setflag_N(false);
             setflag_H(false);

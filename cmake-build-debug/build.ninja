@@ -49,17 +49,147 @@ cmake_ninja_workdir = C$:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debu
 
 build cmake_object_order_depends_target_GB_Emulator: phony || .
 
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\draw.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.ddi
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJ_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.ddi.i
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\draw.cpp | CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
+  CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.modmap
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\GB_Emulator.dir
+  OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src
+  TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
+  TARGET_PDB = GB_Emulator.pdb
+  dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\engine.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.ddi
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJ_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.ddi.i
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\engine.cpp | CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
+  CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.modmap
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\GB_Emulator.dir
+  OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src
+  TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
+  TARGET_PDB = GB_Emulator.pdb
+  dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\input.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.ddi
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJ_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.ddi.i
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\input.cpp | CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
+  CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.modmap
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\GB_Emulator.dir
+  OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src
+  TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
+  TARGET_PDB = GB_Emulator.pdb
+  dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\renderer.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.ddi
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJ_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.ddi.i
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\renderer.cpp | CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
+  CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.modmap
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\GB_Emulator.dir
+  OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src
+  TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
+  TARGET_PDB = GB_Emulator.pdb
+  dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\textures.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.ddi
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJ_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.ddi.i
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\textures.cpp | CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
+  CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.modmap
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\GB_Emulator.dir
+  OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src
+  TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
+  TARGET_PDB = GB_Emulator.pdb
+  dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\window.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.ddi
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJ_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.ddi.i
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src\window.cpp | CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
+  CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
+  DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.modmap
+  FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\GB_Emulator.dir
+  OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Graphics_Engine\src
+  TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
+  TARGET_PDB = GB_Emulator.pdb
+  dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
+
 build CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\main.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\main.cpp | CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -67,16 +197,20 @@ build CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj: CXX_COMPILER__GB_Emulato
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\GameBoy.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\GameBoy.cpp | CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -84,16 +218,20 @@ build CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj: CXX_COMPILER__GB_Emul
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\cpu\CPU.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\cpu\CPU.cpp | CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator\cpu
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -101,16 +239,20 @@ build CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj: CXX_COMPILER__GB_Emul
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\debug\Debugger.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\debug\Debugger.cpp | CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator\debug
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -118,16 +260,20 @@ build CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj: CXX_COMPILER__
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\joypad\Joypad.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\joypad\Joypad.cpp | CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator\joypad
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -135,16 +281,20 @@ build CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj: CXX_COMPILER__G
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\memory\Bus.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\memory\Bus.cpp | CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator\memory
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -152,16 +302,20 @@ build CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj: CXX_COMPILER__GB_E
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\ppu\PPU.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\ppu\PPU.cpp | CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator\ppu
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -169,16 +323,20 @@ build CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj: CXX_COMPILER__GB_Emul
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\timer\Timer.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\timer\Timer.cpp | CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator\timer
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
@@ -186,23 +344,27 @@ build CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj: CXX_COMPILER__GB_
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
 build CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.ddi: CXX_SCAN__GB_Emulator_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\cartridge\Cartridge.cpp || cmake_object_order_depends_target_GB_Emulator
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DEP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.ddi
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJ_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj
   PREPROCESSED_OUTPUT_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.ddi.i
 
 build CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj: CXX_COMPILER__GB_Emulator_scanned_Debug C$:\Users\toogo\CLionProjects\GB_Emulator\Emulator\cartridge\Cartridge.cpp | CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.modmap || cmake_object_order_depends_target_GB_Emulator CMakeFiles\GB_Emulator.dir\CXX.dd
   CONFIG = Debug
+  DEFINES = -DGB_ENGINE_ASSET_DIR=\"C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/assets\" -DGLFW_DLL
   DYNDEP_MODULE_MAP_FILE = CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.modmap
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -std:c++20 -MDd -RTC1 -Zi
+  INCLUDES = -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\include -IC:\Users\toogo\CLionProjects\GB_Emulator\Graphics_Engine\src -external:IC:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\include -external:W0
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
   OBJECT_FILE_DIR = CMakeFiles\GB_Emulator.dir\Emulator\cartridge
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
   TARGET_PDB = GB_Emulator.pdb
   dyndep = CMakeFiles/GB_Emulator.dir/CXX.dd
 
-build CMakeFiles\GB_Emulator.dir\CXX.dd | CMakeFiles\GB_Emulator.dir\CXXModules.json CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.modmap: CXX_DYNDEP__GB_Emulator_Debug CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.ddi | C$:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug\CMakeFiles\GB_Emulator.dir\CXXDependInfo.json
+build CMakeFiles\GB_Emulator.dir\CXX.dd | CMakeFiles\GB_Emulator.dir\CXXModules.json CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.modmap CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.modmap: CXX_DYNDEP__GB_Emulator_Debug CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj.ddi CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj.ddi | C$:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug\CMakeFiles\GB_Emulator.dir\CXXDependInfo.json
 
 
 # =============================================================================
@@ -212,13 +374,13 @@ build CMakeFiles\GB_Emulator.dir\CXX.dd | CMakeFiles\GB_Emulator.dir\CXXModules.
 #############################################
 # Link the executable GB_Emulator.exe
 
-build GB_Emulator.exe: CXX_EXECUTABLE_LINKER__GB_Emulator_Debug CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj
+build GB_Emulator.exe: CXX_EXECUTABLE_LINKER__GB_Emulator_Debug CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\cpu\CPU.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\debug\Debugger.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\joypad\Joypad.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\memory\Bus.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\ppu\PPU.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\timer\Timer.cpp.obj CMakeFiles\GB_Emulator.dir\Emulator\cartridge\Cartridge.cpp.obj | C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\debug\lib\glfw3dll.lib C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\debug\lib\glad.lib
   CONFIG = Debug
   FLAGS = /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od -MDd -RTC1 -Zi
   LINK_FLAGS = /debug /INCREMENTAL /subsystem:console
-  LINK_LIBRARIES = kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib
+  LINK_LIBRARIES = C:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\debug\lib\glfw3dll.lib  C:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\debug\lib\glad.lib  opengl32.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib
   OBJECT_DIR = CMakeFiles\GB_Emulator.dir
-  POST_BUILD = cd .
+  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2025.3\bin\cmake\win\x64\bin\cmake.exe" -E copy_if_different C:/Users/toogo/Downloads/vcpkg-master/vcpkg-master/installed/x64-windows/debug/bin/glfw3.dll C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug"
   PRE_LINK = cd .
   TARGET_COMPILE_PDB = CMakeFiles\GB_Emulator.dir\
   TARGET_FILE = GB_Emulator.exe
@@ -800,14 +962,14 @@ build all: phony GB_Emulator.exe GB_Emulator_cpu_tests.exe
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja C$:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug\cmake_install.cmake C$:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug\CTestTestfile.cmake: RERUN_CMAKE | C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCXXInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeGenericSystem.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeRCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTest.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestTargets.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestUseLaunchers.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\DartConfiguration.tcl.in C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Templates\CTestScript.cmake.in C$:\Users\toogo\CLionProjects\GB_Emulator\CMakeLists.txt CMakeCache.txt CMakeFiles\4.1.2\CMakeCCompiler.cmake CMakeFiles\4.1.2\CMakeCXXCompiler.cmake CMakeFiles\4.1.2\CMakeRCCompiler.cmake CMakeFiles\4.1.2\CMakeSystem.cmake
+build build.ninja C$:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug\cmake_install.cmake C$:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug\CTestTestfile.cmake: RERUN_CMAKE | C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCXXInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeGenericSystem.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeRCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTest.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestTargets.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestUseLaunchers.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CheckIncludeFile.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CheckLibraryExists.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\DartConfiguration.tcl.in C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindOpenGL.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindPackageMessage.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindThreads.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Templates\CTestScript.cmake.in C$:\Users\toogo\CLionProjects\GB_Emulator\CMakeLists.txt C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladConfig.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladConfigVersion.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladTargets-debug.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladTargets-release.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladTargets.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Config.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3ConfigVersion.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Targets-debug.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Targets-release.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Targets.cmake CMakeCache.txt CMakeFiles\4.1.2\CMakeCCompiler.cmake CMakeFiles\4.1.2\CMakeCXXCompiler.cmake CMakeFiles\4.1.2\CMakeRCCompiler.cmake CMakeFiles\4.1.2\CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCXXInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeGenericSystem.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeRCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTest.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestTargets.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestUseLaunchers.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\DartConfiguration.tcl.in C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Templates\CTestScript.cmake.in C$:\Users\toogo\CLionProjects\GB_Emulator\CMakeLists.txt CMakeCache.txt CMakeFiles\4.1.2\CMakeCCompiler.cmake CMakeFiles\4.1.2\CMakeCXXCompiler.cmake CMakeFiles\4.1.2\CMakeRCCompiler.cmake CMakeFiles\4.1.2\CMakeSystem.cmake: phony
+build C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCXXInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeGenericSystem.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeRCInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTest.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestTargets.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CTestUseLaunchers.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CheckIncludeFile.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\CheckLibraryExists.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Compiler\MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\DartConfiguration.tcl.in C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindOpenGL.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindPackageMessage.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\FindThreads.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Linker\Windows-GNU.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\Windows.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake C$:\Program$ Files\JetBrains\CLion$ 2025.3\bin\cmake\win\x64\share\cmake-4.1\Templates\CTestScript.cmake.in C$:\Users\toogo\CLionProjects\GB_Emulator\CMakeLists.txt C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladConfig.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladConfigVersion.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladTargets-debug.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladTargets-release.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glad\gladTargets.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Config.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3ConfigVersion.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Targets-debug.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Targets-release.cmake C$:\Users\toogo\Downloads\vcpkg-master\vcpkg-master\installed\x64-windows\share\glfw3\glfw3Targets.cmake CMakeCache.txt CMakeFiles\4.1.2\CMakeCCompiler.cmake CMakeFiles\4.1.2\CMakeCXXCompiler.cmake CMakeFiles\4.1.2\CMakeRCCompiler.cmake CMakeFiles\4.1.2\CMakeSystem.cmake: phony
 
 
 #############################################

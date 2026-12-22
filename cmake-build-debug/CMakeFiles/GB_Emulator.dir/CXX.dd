@@ -1,4 +1,16 @@
 ninja_dyndep_version = 1.0
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\draw.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\engine.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\input.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\renderer.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\textures.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator.dir\Graphics_Engine\src\window.cpp.obj: dyndep
+
 build CMakeFiles\GB_Emulator.dir\Emulator\main.cpp.obj: dyndep
 
 build CMakeFiles\GB_Emulator.dir\Emulator\GameBoy.cpp.obj: dyndep

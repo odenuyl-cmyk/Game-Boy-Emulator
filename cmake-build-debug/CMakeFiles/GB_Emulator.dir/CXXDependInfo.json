@@ -12,7 +12,12 @@
 	"dir-top-src" : "C:/Users/toogo/CLionProjects/GB_Emulator",
 	"exports" : [],
 	"forward-modules-from-target-dirs" : [],
-	"include-dirs" : [],
+	"include-dirs" : 
+	[
+		"C:\\Users\\toogo\\CLionProjects\\GB_Emulator\\Graphics_Engine\\include",
+		"C:\\Users\\toogo\\CLionProjects\\GB_Emulator\\Graphics_Engine\\src",
+		"C:\\Users\\toogo\\Downloads\\vcpkg-master\\vcpkg-master\\installed\\x64-windows\\include"
+	],
 	"language" : "CXX",
 	"linked-target-dirs" : [],
 	"module-dir" : "C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug/CMakeFiles/GB_Emulator.dir",
@@ -62,6 +67,36 @@
 		{
 			"language" : "CXX",
 			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Emulator/timer/Timer.cpp"
+		},
+		"CMakeFiles/GB_Emulator.dir/Graphics_Engine/src/draw.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/src/draw.cpp"
+		},
+		"CMakeFiles/GB_Emulator.dir/Graphics_Engine/src/engine.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/src/engine.cpp"
+		},
+		"CMakeFiles/GB_Emulator.dir/Graphics_Engine/src/input.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/src/input.cpp"
+		},
+		"CMakeFiles/GB_Emulator.dir/Graphics_Engine/src/renderer.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/src/renderer.cpp"
+		},
+		"CMakeFiles/GB_Emulator.dir/Graphics_Engine/src/textures.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/src/textures.cpp"
+		},
+		"CMakeFiles/GB_Emulator.dir/Graphics_Engine/src/window.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Graphics_Engine/src/window.cpp"
 		}
 	}
 }

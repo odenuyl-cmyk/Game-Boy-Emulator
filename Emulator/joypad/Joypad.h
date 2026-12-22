@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-enum class Buttons : uint8_t {
+enum class Button : uint8_t {
     A = 0,
     B = 1,
     SELECT = 2,
@@ -17,7 +17,7 @@ class Joypad {
 public:
     [[nodiscard]] uint8_t readRegister() const;
     void writeRegister(uint8_t value);
-    void setButtonPressed(Buttons button, bool pressed);
+    void setButtonPressed(Button button, bool pressed);
 
 private:
     uint8_t selection = 0x30;

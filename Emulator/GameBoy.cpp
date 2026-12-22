@@ -1,5 +1,51 @@
-//
-// Created by toogo on 7/23/2026.
-//
-
 #include "GameBoy.h"
+
+#include <set>
+#include <stdexcept>
+
+GameBoy::GameBoy() : bus(), debugger(), cpu(bus, debugger) {}
+
+bool GameBoy::start() {
+    Engine::init(1000, "GameBoy Emulator");
+    Engine::frameRate(60);
+
+    unsigned int gbTextureID = Engine::makeTexture("../Graphics_Engine/assets/textures/gameboy.png");
+
+    while (!Engine::shouldClose()) {
+        Engine::beginFrame();
+        for (const auto& [key, button] : control_map) {
+            bus.joypad.setButtonPressed(button, Engine::keyHeld(key));
+        }
+        Engine::background(Engine::Color::WHITE);
+        Engine::drawImage(gbTextureID, 0.1f, 0.1f, 0.8, 0.8f);
+        cpu.step();
+        Engine::endFrame();
+    }
+
+    Engine::closeWindow();
+    return true;
+}
+
+void GameBoy::setControls(const std::unordered_map<Key, Button>& controls) {
+    std::set<Button> buttons;
+
+    if (controls.size() != 8) {
+        throw std::runtime_error("All eight Game Boy buttons must be mapped");
+    }
+
+    for (const auto& [key, button] : controls) {
+        if (!buttons.insert(button).second) {
+            throw std::runtime_error("Button already exists");
+        }
+    }
+
+    const std::set<Button> expectedButtons = {
+        Button::A, Button::B, Button::SELECT, Button::START,
+        Button::RIGHT, Button::LEFT, Button::UP, Button::DOWN
+    };
+    if (buttons != expectedButtons) {
+        throw std::runtime_error("Mapping must contain each Game Boy button exactly once");
+    }
+
+    control_map = controls;
+}

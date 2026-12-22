@@ -22,7 +22,7 @@ void Joypad::writeRegister(uint8_t value) {
     selection = value & 0x30;
 }
 
-void Joypad::setButtonPressed(Buttons button, bool pressed) {
+void Joypad::setButtonPressed(Button button, bool pressed) {
     const auto mask = static_cast<uint8_t>(1u << static_cast<uint8_t>(button));
     if (pressed) {
         pressedButtons |= mask;

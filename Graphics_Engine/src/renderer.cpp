@@ -24,9 +24,15 @@ namespace Renderer {
     static unsigned int currentTexture = 0;
     static unsigned int defaultTexture = 0;
     static unsigned int pixelText = 0;
-    static std::string pixelTextPath =  "assets/fonts/pixeltextmap.png";
+#ifdef GB_ENGINE_ASSET_DIR
+    static std::string pixelTextPath = std::string(GB_ENGINE_ASSET_DIR) + "/fonts/pixeltextmap.png";
+    static std::string vertexShaderPath = std::string(GB_ENGINE_ASSET_DIR) + "/shaders/vertex.shader";
+    static std::string fragmentShaderPath = std::string(GB_ENGINE_ASSET_DIR) + "/shaders/fragment.shader";
+#else
+    static std::string pixelTextPath = "assets/fonts/pixeltextmap.png";
     static std::string vertexShaderPath = "assets/shaders/vertex.shader";
     static std::string fragmentShaderPath = "assets/shaders/fragment.shader";
+#endif
 
     // create vertex/fragment shaders from another file
     static std::string shaderFromFile(const std::string& filePath) {
@@ -130,6 +136,9 @@ namespace Renderer {
             render();
             currentTexture = defaultTexture;
         }
+        if (vertexCount + 3 > MAX_VERTICES) {
+            render();
+        }
 
         vertices[vertexCount++] = v1;
         vertices[vertexCount++] = v2;
@@ -142,6 +151,9 @@ namespace Renderer {
         if (currentTexture != textureID) {
             render();
             currentTexture = textureID;
+        }
+        if (vertexCount + 6 > MAX_VERTICES) {
+            render();
         }
 
         vertices[vertexCount++] = v1;

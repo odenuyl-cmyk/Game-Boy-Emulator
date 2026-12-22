@@ -1,8 +1,34 @@
-//
-// Created by toogo on 7/23/2026.
-//
+#pragma once
 
-#ifndef GB_EMULATOR_GAMEBOY_H
-#define GB_EMULATOR_GAMEBOY_H
+#include <unordered_map>
 
-#endif //GB_EMULATOR_GAMEBOY_H
+#include "cpu/CPU.h"
+#include "memory/Bus.h"
+#include "../Graphics_Engine/include/engine.h"
+#include "../Graphics_Engine/include/color.h"
+#include "../Graphics_Engine/include/keyboard_mouse_inputs.h"
+#include "debug/Debugger.h"
+
+class GameBoy {
+private:
+    Bus bus;
+    Debugger debugger;
+    CPU cpu;
+
+    std::unordered_map<Key, Button> control_map = {
+        {Key::W, Button::UP},
+        {Key::A, Button::LEFT},
+        {Key::S, Button::DOWN},
+        {Key::D, Button::RIGHT},
+        {Key::J, Button::A},
+        {Key::K, Button::B},
+        {Key::RightShift, Button::SELECT},
+        {Key::Enter, Button::START}
+    };
+
+public:
+    GameBoy();
+    bool start();
+
+    void setControls(const std::unordered_map<Key, Button>& controls);
+};

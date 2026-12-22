@@ -1,7 +1,20 @@
 cmake_minimum_required(VERSION 4.1)
+
+if(DEFINED ENV{VCPKG_ROOT} AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+            CACHE STRING "vcpkg toolchain file")
+endif()
+if(DEFINED ENV{VCPKG_ROOT})
+    list(PREPEND CMAKE_PREFIX_PATH "$ENV{VCPKG_ROOT}/installed/x64-windows")
+endif()
+
 project(GB_Emulator)
 
 set(CMAKE_CXX_STANDARD 20)
+
+find_package(glfw3 CONFIG REQUIRED)
+find_package(glad CONFIG REQUIRED)
+find_package(OpenGL REQUIRED)
 
 #include_directories(Graphics_Engine/include)
 #include_directories(Graphics_Engine/sample_projects/game_of_life)
@@ -24,12 +37,12 @@ add_executable(GB_Emulator
 #        Graphics_Engine/src/internal/renderer.h
 #        Graphics_Engine/src/internal/textures.h
 #        Graphics_Engine/src/internal/window.h
-#        Graphics_Engine/src/draw.cpp
-#        Graphics_Engine/src/engine.cpp
-#        Graphics_Engine/src/input.cpp
-#        Graphics_Engine/src/renderer.cpp
-#        Graphics_Engine/src/textures.cpp
-#        Graphics_Engine/src/window.cpp
+        Graphics_Engine/src/draw.cpp
+        Graphics_Engine/src/engine.cpp
+        Graphics_Engine/src/input.cpp
+        Graphics_Engine/src/renderer.cpp
+        Graphics_Engine/src/textures.cpp
+        Graphics_Engine/src/window.cpp
         Emulator/main.cpp
         Emulator/GameBoy.cpp
         Emulator/GameBoy.h
@@ -47,6 +60,23 @@ add_executable(GB_Emulator
         Emulator/timer/Timer.h
         Emulator/cartridge/Cartridge.cpp
         Emulator/cartridge/Cartridge.h)
+
+target_include_directories(GB_Emulator PRIVATE
+        Graphics_Engine/include
+        Graphics_Engine/src)
+target_compile_definitions(GB_Emulator PRIVATE
+        GB_ENGINE_ASSET_DIR="${CMAKE_SOURCE_DIR}/Graphics_Engine/assets")
+target_link_libraries(GB_Emulator PRIVATE
+        glfw
+        glad::glad
+        OpenGL::GL)
+
+if(WIN32)
+    add_custom_command(TARGET GB_Emulator POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "$<TARGET_FILE:glfw>"
+            "$<TARGET_FILE_DIR:GB_Emulator>")
+endif()
 
 include(CTest)
 if(BUILD_TESTING)
