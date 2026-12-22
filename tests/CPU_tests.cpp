@@ -4,8 +4,8 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <sstream>
 
-namespace {
 void require(bool condition, const char* message) {
     if (!condition) {
         std::cerr << "FAIL: " << message << '\n';
@@ -59,19 +59,41 @@ void testJoypadReadWrite() {
     Bus bus;
     require(bus.read(0xFF00) == 0xFF, "unselected joypad rows should read as released");
 
-    bus.joypad.setButtonPressed(Buttons::A, true);
+    bus.joypad.setButtonPressed(Button::A, true);
     bus.write(0xFF00, 0x10); // Select the button row (P15 low).
     require(bus.read(0xFF00) == 0xDE, "pressed A should clear bit 0 in the selected button row");
 
     bus.write(0xFF00, 0x20); // Select the direction row (P14 low).
     require(bus.read(0xFF00) == 0xEF, "button presses should not affect the selected direction row");
+
+    bus.joypad.setButtonPressed(Button::UP, true);
+    require(bus.read(0xFF00) == 0xEB, "pressed Up should clear bit 2 in the direction row");
+
+    bus.joypad.setButtonPressed(Button::UP, false);
+    require(bus.read(0xFF00) == 0xEF, "releasing Up should restore its input line");
 }
+
+void testDebuggerTraceToggle() {
+    Debugger debugger;
+    std::ostringstream captured;
+    std::streambuf* original = std::cout.rdbuf(captured.rdbuf());
+
+    debugger.logOperation(0x1234, 0xAB);
+    const bool silentWhenDisabled = captured.str().empty();
+
+    debugger.setDebugger(true);
+    debugger.logOperation(0x1234, 0xAB);
+    std::cout.rdbuf(original);
+
+    require(silentWhenDisabled, "debugger should not log instructions while disabled");
+    require(captured.str() == "PC: 0x1234 Opcode: 0xab\n", "enabled debugger should log PC and opcode");
 }
 
 int main() {
     testIncrementEAndCycles();
     testTakenConditionalBranchAndCycles();
     testJoypadReadWrite();
+    testDebuggerTraceToggle();
     std::cout << "All CPU tests passed.\n";
     return EXIT_SUCCESS;
 }

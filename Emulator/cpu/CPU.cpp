@@ -1101,7 +1101,10 @@ void CPU::step()
     }
 
     uint8_t operation = memoryBus.read(PC);
-    debugger.logOperation(PC, operation);
+
+    if (debugger.enabled) {
+        debugger.logOperation(PC, operation);
+    }
 
     const bool branchTaken = conditionPassed(operation, getflag_Z(), getflag_C());
     const uint8_t cbOperation = operation == 0xCB ? memoryBus.read(haltBug ? PC : static_cast<uint16_t>(PC + 1)) : 0;

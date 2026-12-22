@@ -2,7 +2,15 @@
 #include <iostream>
 #include <iomanip>
 
+void Debugger::setDebugger(bool toggle) {
+    enabled = toggle;
+}
+
 void Debugger::logOperation(uint16_t pc, uint8_t opcode) {
+    if (!enabled) {
+        return;
+    }
+
     std::cout << "PC: 0x"
               << std::hex << std::setw(4) << std::setfill('0') << pc
               << " Opcode: 0x"

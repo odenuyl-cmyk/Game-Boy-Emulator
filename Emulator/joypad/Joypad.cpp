@@ -8,10 +8,10 @@ uint8_t Joypad::readRegister() const {
     }
     if ((selection & 0x10) == 0) { // Direction keys
         uint8_t directions = 0;
-        directions |= ((pressedButtons >> 7) & 1) << 0; // Right
-        directions |= ((pressedButtons >> 6) & 1) << 1; // Left
-        directions |= ((pressedButtons >> 4) & 1) << 2; // Up
-        directions |= ((pressedButtons >> 5) & 1) << 3; // Down
+        directions |= ((pressedButtons >> 4) & 1) << 0; // Right
+        directions |= ((pressedButtons >> 5) & 1) << 1; // Left
+        directions |= ((pressedButtons >> 6) & 1) << 2; // Up
+        directions |= ((pressedButtons >> 7) & 1) << 3; // Down
         lines &= static_cast<uint8_t>(~directions);
     }
 

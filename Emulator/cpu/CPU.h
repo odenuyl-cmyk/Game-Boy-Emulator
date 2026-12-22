@@ -11,8 +11,10 @@ public:
     void step();
     void exec_CB(uint8_t operation);
 
-    // Total elapsed Game Boy machine cycles (M-cycles; one M-cycle is 4 T-cycles).
-    [[nodiscard]] uint64_t getCycles() const { return cycles; }
+    // total elapsed GameBoy machine cycles (M-cycles; one M-cycle is 4 T-cycles).
+    [[nodiscard]] uint64_t getCycles() const {
+        return cycles;
+    }
 
     // default register functions
     [[nodiscard]] uint8_t getA() const {

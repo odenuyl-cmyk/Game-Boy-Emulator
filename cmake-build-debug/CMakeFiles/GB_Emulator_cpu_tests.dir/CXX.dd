@@ -5,5 +5,7 @@ build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\cpu\CPU.cpp.obj: dyndep
 
 build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\debug\Debugger.cpp.obj: dyndep
 
+build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\joypad\Joypad.cpp.obj: dyndep
+
 build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\memory\Bus.cpp.obj: dyndep
 
