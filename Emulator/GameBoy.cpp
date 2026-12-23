@@ -10,6 +10,10 @@ bool GameBoy::start() {
     Engine::frameRate(60);
 
     unsigned int gbTextureID = Engine::makeTexture("../Graphics_Engine/assets/textures/gameboy.png");
+    constexpr uint64_t cyclesPerFrame = 17556;
+    uint64_t nextFrameCycles = cyclesPerFrame;
+    // debugger.enabled = true;
+    uint64_t frames = 0;
 
     while (!Engine::shouldClose()) {
         Engine::beginFrame();
@@ -18,7 +22,16 @@ bool GameBoy::start() {
         }
         Engine::background(Engine::Color::WHITE);
         Engine::drawImage(gbTextureID, 0.1f, 0.1f, 0.8, 0.8f);
-        cpu.step();
+        Engine::drawText(std::to_string(frames), 0.5, 0.9, 20, Engine::Color::BLACK);
+
+        while (cpu.getCycles() < nextFrameCycles) {
+            const auto before = cpu.getCycles();
+            cpu.step();
+            bus.tickTimer(cpu.getCycles() - before);
+        }
+        nextFrameCycles += cyclesPerFrame;
+        frames += 1;
+
         Engine::endFrame();
     }
 

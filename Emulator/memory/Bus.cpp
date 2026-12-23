@@ -46,6 +46,10 @@ uint8_t Bus::read(uint16_t address) {
         return joypad.readRegister();
     }
 
+    if (0xFF04 <= address && address <= 0xFF07) {
+        return timer.readRegister(address);
+    }
+
     switch (getMemoryType(address)) {
         case MemoryType::ROM0:
             return ROM0[address];
@@ -80,6 +84,11 @@ uint8_t Bus::read(uint16_t address) {
 void Bus::write(uint16_t address, uint8_t value) {
     if (address == 0xFF00) {
         joypad.writeRegister(value);
+        return;
+    }
+
+    if (0xFF04 <= address && address <= 0xFF07) {
+        timer.writeRegister(address, value);
         return;
     }
 
@@ -122,5 +131,11 @@ void Bus::write(uint16_t address, uint8_t value) {
         default:
             std::cerr << "Unknown memory type" << std::endl;
             std::exit(1);
+    }
+}
+
+void Bus::tickTimer(uint64_t machineCycles) {
+    if (timer.tick(machineCycles)) {
+        IO[0x0F] |= 0x04; // request the timer interrupt (IF bit 2)
     }
 }

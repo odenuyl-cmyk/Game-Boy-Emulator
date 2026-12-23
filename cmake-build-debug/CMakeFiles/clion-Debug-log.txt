@@ -1,26 +1,4 @@
 "C:\Program Files\JetBrains\CLion 2025.3\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_MAKE_PROGRAM=C:/Program Files/JetBrains/CLion 2025.3/bin/ninja/win/x64/ninja.exe" -G Ninja -S C:\Users\toogo\CLionProjects\GB_Emulator -B C:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug
--- Configuring done (0.1s)
-CMake Error:
-  Running
-
-   'C:/Program Files/JetBrains/CLion 2025.3/bin/ninja/win/x64/ninja.exe' '-C' 'C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug' '-t' 'recompact'
-
-  failed with:
-
-   ninja: error: failed recompaction: Permission denied
-
-
-
-CMake Error:
-  Running
-
-   'C:/Program Files/JetBrains/CLion 2025.3/bin/ninja/win/x64/ninja.exe' '-C' 'C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug' '-t' 'restat' 'build.ninja' 'C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug/cmake_install.cmake' 'C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug/CTestTestfile.cmake'
-
-  failed with:
-
-   ninja: error: failed recompaction: Permission denied
-
-
-
--- Generating done (0.0s)
-CMake Generate step failed.  Build files cannot be regenerated correctly.
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug
