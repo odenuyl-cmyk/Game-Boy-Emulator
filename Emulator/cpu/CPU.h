@@ -7,6 +7,7 @@ class Debugger;
 class CPU {
 public:
     explicit CPU(Bus& memoryBus, Debugger& debugger);
+    void resetPostBoot();
 
     void step();
     void exec_CB(uint8_t operation);

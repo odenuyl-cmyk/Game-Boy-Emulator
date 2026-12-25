@@ -52,13 +52,12 @@ uint8_t Bus::read(uint16_t address) {
 
     switch (getMemoryType(address)) {
         case MemoryType::ROM0:
-            return ROM0[address];
         case MemoryType::ROMX:
-            return ROMX[address - 0x4000];
+            return cartridge.read(address);
         case MemoryType::VRAM:
             return VRAM[address - 0x8000];
         case MemoryType::EXT_RAM:
-            return EXT_RAM[address - 0xA000];
+            return cartridge.read(address);
         case MemoryType::WRAM0:
             return WRAM0[address - 0xC000];
         case MemoryType::WRAMX:
@@ -94,16 +93,12 @@ void Bus::write(uint16_t address, uint8_t value) {
 
     switch (getMemoryType(address)) {
         case MemoryType::ROM0:
-            ROM0[address] = value;
-            break;
         case MemoryType::ROMX:
-            ROMX[address - 0x4000] = value;
+        case MemoryType::EXT_RAM:
+            cartridge.write(address, value);
             break;
         case MemoryType::VRAM:
             VRAM[address - 0x8000] = value;
-            break;
-        case MemoryType::EXT_RAM:
-            EXT_RAM[address - 0xA000] = value;
             break;
         case MemoryType::WRAM0:
             WRAM0[address - 0xC000] = value;

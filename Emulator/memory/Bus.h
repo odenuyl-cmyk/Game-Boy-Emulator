@@ -3,6 +3,7 @@
 #include <cstdint>
 #include "../joypad/Joypad.h"
 #include "../timer/Timer.h"
+#include "../cartridge/Cartridge.h"
 
 enum class MemoryType : uint8_t {
     ROM0 = 0,
@@ -26,16 +27,12 @@ public:
     void tickTimer(uint64_t machineCycles);
     Joypad joypad;
     Timer timer;
+    Cartridge cartridge;
 
 private:
     static MemoryType getMemoryType(uint16_t address);
 
-    std::array<uint8_t, 0x04000> ROM0{};
-    std::array<uint8_t, 0x04000> ROMX{};
-
     std::array<uint8_t, 0x2000> VRAM{};
-
-    std::array<uint8_t, 0x2000> EXT_RAM{};
 
     std::array<uint8_t, 0x1000> WRAM0{};
     std::array<uint8_t, 0x1000> WRAMX{};

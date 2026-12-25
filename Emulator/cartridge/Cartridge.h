@@ -1,8 +1,15 @@
-//
-// Created by toogo on 7/23/2026.
-//
+#pragma once
 
-#ifndef GB_EMULATOR_CARTRIDGE_H
-#define GB_EMULATOR_CARTRIDGE_H
+#include <cstdint>
+#include <string>
+#include <vector>
 
-#endif //GB_EMULATOR_CARTRIDGE_H
+class Cartridge {
+private:
+    std::vector<uint8_t> rom;
+
+public:
+    bool loadROM(const std::string& path);
+    [[nodiscard]] uint8_t read(uint16_t address) const;
+    void write(uint16_t address, uint8_t value);
+};

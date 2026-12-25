@@ -5,6 +5,14 @@
 
 GameBoy::GameBoy() : bus(), debugger(), cpu(bus, debugger) {}
 
+bool GameBoy::loadROM(const std::string& path) {
+    if (!bus.cartridge.loadROM(path)) {
+        return false;
+    }
+    cpu.resetPostBoot();
+    return true;
+}
+
 bool GameBoy::start() {
     Engine::init(1000, "GameBoy Emulator");
     Engine::frameRate(60);
@@ -12,7 +20,7 @@ bool GameBoy::start() {
     unsigned int gbTextureID = Engine::makeTexture("../Graphics_Engine/assets/textures/gameboy.png");
     constexpr uint64_t cyclesPerFrame = 17556;
     uint64_t nextFrameCycles = cyclesPerFrame;
-    // debugger.enabled = true;
+    debugger.enabled = false;
     uint64_t frames = 0;
 
     while (!Engine::shouldClose()) {

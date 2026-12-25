@@ -86,6 +86,7 @@ if(BUILD_TESTING)
             Emulator/debug/Debugger.cpp
             Emulator/joypad/Joypad.cpp
             Emulator/memory/Bus.cpp
+            Emulator/cartridge/Cartridge.cpp
             Emulator/timer/Timer.cpp)
     add_test(NAME GB_Emulator_cpu_tests COMMAND GB_Emulator_cpu_tests)
 endif()

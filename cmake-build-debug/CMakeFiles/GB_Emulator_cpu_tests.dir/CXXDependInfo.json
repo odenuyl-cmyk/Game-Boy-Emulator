@@ -18,6 +18,11 @@
 	"module-dir" : "C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug/CMakeFiles/GB_Emulator_cpu_tests.dir",
 	"sources" : 
 	{
+		"CMakeFiles/GB_Emulator_cpu_tests.dir/Emulator/cartridge/Cartridge.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Emulator/cartridge/Cartridge.cpp"
+		},
 		"CMakeFiles/GB_Emulator_cpu_tests.dir/Emulator/cpu/CPU.cpp.obj" : 
 		{
 			"language" : "CXX",

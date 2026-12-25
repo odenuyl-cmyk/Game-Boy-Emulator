@@ -79,6 +79,22 @@ uint8_t instructionCycles(uint8_t opcode, uint8_t cbOpcode, bool branchTaken) {
 
 CPU::CPU(Bus& memoryBus, Debugger& debugger) : memoryBus(memoryBus), debugger(debugger){}
 
+void CPU::resetPostBoot() {
+    // DMG register values after the boot ROM finishes.
+    setAF(0x01B0);
+    setBC(0x0013);
+    setDE(0x00D8);
+    setHL(0x014D);
+    SP = 0xFFFE;
+    PC = 0x0100;
+    cycles = 0;
+    ime = false;
+    imeEnableDelay = 0;
+    halted = false;
+    stopped = false;
+    haltBug = false;
+}
+
 void CPU::inc(uint8_t& reg) {
     uint8_t reg_old = reg;
     reg += 1;

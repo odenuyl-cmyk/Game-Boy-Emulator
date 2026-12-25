@@ -1,6 +1,7 @@
 #pragma once
 
 #include <unordered_map>
+#include <string>
 
 #include "cpu/CPU.h"
 #include "memory/Bus.h"
@@ -28,6 +29,7 @@ private:
 
 public:
     GameBoy();
+    bool loadROM(const std::string& path);
     bool start();
 
     void setControls(const std::unordered_map<Key, Button>& controls);

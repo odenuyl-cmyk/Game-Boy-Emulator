@@ -2,9 +2,15 @@
 #include "../Emulator/debug/Debugger.h"
 #include "../Emulator/memory/Bus.h"
 
+#include <algorithm>
 #include <cstdlib>
+#include <chrono>
+#include <filesystem>
+#include <fstream>
+#include <initializer_list>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 void require(bool condition, const char* message) {
     if (!condition) {
@@ -13,15 +19,49 @@ void require(bool condition, const char* message) {
     }
 }
 
+void loadTestROM(Bus& bus, std::initializer_list<uint8_t> program) {
+    std::vector<uint8_t> rom(0x8000, 0);
+    std::copy(program.begin(), program.end(), rom.begin());
+    rom[0x3FFF] = 0x12;
+    rom[0x4000] = 0x34;
+    rom[0x7FFF] = 0x56;
+
+    namespace fs = std::filesystem;
+    const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+    fs::path directory = fs::temp_directory_path() / ("gb-test-" + std::to_string(stamp));
+    require(fs::create_directory(directory), "create temporary ROM directory");
+    const auto path = directory / "test.gb";
+    {
+        std::ofstream file(path, std::ios::binary);
+        file.write(reinterpret_cast<const char*>(rom.data()), static_cast<std::streamsize>(rom.size()));
+        require(static_cast<bool>(file), "write temporary ROM");
+    }
+    const bool loaded = bus.cartridge.loadROM(path.string());
+    fs::remove(path);
+    fs::remove(directory);
+    require(loaded, "load temporary ROM");
+}
+
+void testCartridgeBusMapping() {
+    Bus bus;
+    loadTestROM(bus, {0x1E, 0x7F, 0x1C});
+    require(bus.read(0x0000) == 0x1E, "ROM0 should read from the cartridge");
+    require(bus.read(0x3FFF) == 0x12, "ROM0 end should map correctly");
+    require(bus.read(0x4000) == 0x34, "ROMX should read from the cartridge");
+    require(bus.read(0x7FFF) == 0x56, "ROMX end should map correctly");
+    bus.write(0x0000, 0xFF);
+    bus.write(0x4000, 0xFF);
+    require(bus.read(0x0000) == 0x1E && bus.read(0x4000) == 0x34, "ROM-only writes should be ignored");
+    require(bus.read(0xA000) == 0xFF, "ROM-only cartridges have no external RAM");
+}
+
 void testIncrementEAndCycles() {
     Bus bus;
     Debugger debugger;
     CPU cpu(bus, debugger);
 
     // LD E,$7F; INC E
-    bus.write(0x0000, 0x1E);
-    bus.write(0x0001, 0x7F);
-    bus.write(0x0002, 0x1C);
+    loadTestROM(bus, {0x1E, 0x7F, 0x1C});
 
     cpu.step();
     cpu.step();
@@ -38,13 +78,7 @@ void testTakenConditionalBranchAndCycles() {
     CPU cpu(bus, debugger);
 
     // XOR A,A sets Z; JR Z,+2 skips LD B,$11 and lands on LD B,$42.
-    bus.write(0x0000, 0xAF);
-    bus.write(0x0001, 0x28);
-    bus.write(0x0002, 0x02);
-    bus.write(0x0003, 0x06);
-    bus.write(0x0004, 0x11);
-    bus.write(0x0005, 0x06);
-    bus.write(0x0006, 0x42);
+    loadTestROM(bus, {0xAF, 0x28, 0x02, 0x06, 0x11, 0x06, 0x42});
 
     cpu.step();
     cpu.step();
@@ -116,6 +150,7 @@ void testDebuggerTraceToggle() {
 }
 
 int main() {
+    testCartridgeBusMapping();
     testIncrementEAndCycles();
     testTakenConditionalBranchAndCycles();
     testJoypadReadWrite();
