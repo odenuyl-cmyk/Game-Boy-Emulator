@@ -4,17 +4,17 @@
 
 
 # Configuration directories and files
-SourceDirectory: C:/Users/toogo/CLionProjects/GB_Emulator
-BuildDirectory: C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug
+SourceDirectory: C:/Users/odenu/OneDrive/Documents/GitHub/Game-Boy-Emulator
+BuildDirectory: C:/Users/odenu/OneDrive/Documents/GitHub/Game-Boy-Emulator/cmake-build-debug
 
 # Where to place the cost data store
 CostDataFile: 
 
 # Site is something like machine.domain, i.e. pragmatic.crd
-Site: DESKTOP-U46F6LI
+Site: OwenDL
 
 # Build name is osname-revision-compiler, i.e. Linux-2.4.2-2smp-c++
-BuildName: Win32-ninja
+BuildName: Win32-mingw32-make
 
 # Subprojects
 LabelsForSubprojects: 
@@ -27,8 +27,8 @@ SubmitInactivityTimeout:
 NightlyStartTime: 00:00:00 EDT
 
 # Commands for the build/test/submit cycle
-ConfigureCommand: "C:/Program Files/JetBrains/CLion 2025.3/bin/cmake/win/x64/bin/cmake.exe" "C:/Users/toogo/CLionProjects/GB_Emulator"
-MakeCommand: "C:\Program Files\JetBrains\CLion 2025.3\bin\cmake\win\x64\bin\cmake.exe" --build . --config "${CTEST_CONFIGURATION_TYPE}"
+ConfigureCommand: "C:/Program Files/JetBrains/CLion 2026.3.2.1/plugins/cmake/bin/cmake/win/x64/bin/cmake.exe" "C:/Users/odenu/OneDrive/Documents/GitHub/Game-Boy-Emulator"
+MakeCommand: C:/Program\ Files/JetBrains/CLion\ 2026.3.2.1/plugins/cmake/bin/cmake/win/x64/bin/cmake.exe --build . --config "${CTEST_CONFIGURATION_TYPE}"
 DefaultCTestConfigurationType: Release
 
 # version control
@@ -63,8 +63,8 @@ UpdateOptions:
 UpdateType: git
 
 # Compiler info
-Compiler: C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.50.35717/bin/Hostx64/x64/cl.exe
-CompilerVersion: 19.50.35720.0
+Compiler: C:/Program Files/JetBrains/CLion 2026.3.2.1/bin/mingw/bin/c++.exe
+CompilerVersion: 15.2.0
 
 # Dynamic analysis (MemCheck)
 PurifyCommand: 
@@ -81,7 +81,7 @@ MemoryCheckCommandOptions:
 MemoryCheckSuppressionFile: 
 
 # Coverage
-CoverageCommand: C:/msys64/ucrt64/bin/gcov.exe
+CoverageCommand: C:/Program Files/JetBrains/CLion 2026.3.2.1/bin/mingw/bin/gcov.exe
 CoverageExtraFlags: -l
 
 # Testing options
@@ -107,3 +107,8 @@ CurlOptions:
 # specify behavior for retrying the submission
 CTestSubmitRetryDelay: 5
 CTestSubmitRetryCount: 3
+
+# Invoke each test with environment variables configuring tool's collection.
+CTestTestCoverageTool: 
+CTestTestCoverageMergeExecutable: 
+CTestTestCoverageDataExecutable: 

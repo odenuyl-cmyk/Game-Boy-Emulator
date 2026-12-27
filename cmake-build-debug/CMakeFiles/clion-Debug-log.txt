@@ -1,4 +1,4 @@
-"C:\Program Files\JetBrains\CLion 2025.3\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_MAKE_PROGRAM=C:/Program Files/JetBrains/CLion 2025.3/bin/ninja/win/x64/ninja.exe" -G Ninja -S C:\Users\toogo\CLionProjects\GB_Emulator -B C:\Users\toogo\CLionProjects\GB_Emulator\cmake-build-debug
--- Configuring done (0.3s)
--- Generating done (0.1s)
--- Build files have been written to: C:/Users/toogo/CLionProjects/GB_Emulator/cmake-build-debug
+"C:\Program Files\JetBrains\CLion 2026.3.2.1\plugins\cmake\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_BUILD_TYPE=Debug -G "MinGW Makefiles" -S C:\Users\odenu\OneDrive\Documents\GitHub\Game-Boy-Emulator -B C:\Users\odenu\OneDrive\Documents\GitHub\Game-Boy-Emulator\cmake-build-debug
+-- Configuring done (0.8s)
+-- Generating done (1.6s)
+-- Build files have been written to: C:/Users/odenu/OneDrive/Documents/GitHub/Game-Boy-Emulator/cmake-build-debug

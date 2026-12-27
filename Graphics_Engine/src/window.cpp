@@ -4,6 +4,7 @@
 #include <GLFW/glfw3.h>
 #include <thread>
 #include <chrono>
+#include <cstring>
 #include "internal/renderer.h"
 
 using timeStamp = std::chrono::high_resolution_clock;
