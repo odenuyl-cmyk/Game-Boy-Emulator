@@ -133,6 +133,65 @@ void testTimerIncrementOverflowAndInterrupt() {
     require((bus.read(0xFF0F) & 0x04) != 0, "TIMA reload should request the timer interrupt");
 }
 
+void testLcdTimingAndInterrupts() {
+    Bus bus;
+    require((bus.read(0xFF41) & 3) == 2, "visible line starts in OAM mode");
+    bus.tickDevices(20);
+    require((bus.read(0xFF41) & 3) == 3, "pixel transfer starts after 80 dots");
+    bus.tickDevices(43);
+    require((bus.read(0xFF41) & 3) == 0, "HBlank starts at dot 252");
+    bus.tickDevices(51);
+    require(bus.read(0xFF44) == 1, "LY advances every 114 machine cycles");
+
+    bus.write(0xFF0F, 0);
+    bus.write(0xFF45, 2);
+    bus.write(0xFF41, 0x40); // Enable LY=LYC interrupt.
+    bus.tickDevices(114);
+    require(bus.read(0xFF44) == 2 && (bus.read(0xFF41) & 4), "LYC should match line 2");
+    require((bus.read(0xFF0F) & 2) != 0, "LYC rising edge should request STAT interrupt");
+    bus.write(0xFF0F, 0);
+    bus.tickDevices(1);
+    require((bus.read(0xFF0F) & 2) == 0, "STAT should not repeat while signal stays high");
+
+    bus.tickDevices(142 * 114 - 1);
+    require(bus.read(0xFF44) == 144 && (bus.read(0xFF41) & 3) == 1, "line 144 enters VBlank");
+    require((bus.read(0xFF0F) & 1) != 0, "VBlank should request interrupt bit 0");
+    bus.tickDevices(10 * 114);
+    require(bus.read(0xFF44) == 0, "LY should wrap after VBlank");
+    bus.write(0xFF40, 0);
+    bus.tickDevices(114);
+    require(bus.read(0xFF44) == 0 && (bus.read(0xFF41) & 3) == 0, "disabled LCD should stop timing");
+    bus.write(0xFF44, 99);
+    require(bus.read(0xFF44) == 0, "LY writes should be ignored");
+    bus.write(0xFF40, 0x91);
+    require((bus.read(0xFF41) & 3) == 2, "enabling LCD should restart timing");
+}
+
+void testBackgroundRendering() {
+    Bus bus;
+    bus.write(0xFF40, 0); // Stop LCD while setting up VRAM.
+    bus.write(0xFF47, 0xE4); // Identity palette.
+    bus.write(0x8000, 0x80);
+    bus.write(0x8001, 0x40);
+    bus.write(0x9800, 0);
+    bus.write(0xFF40, 0x91);
+    bus.tickDevices(63); // Finish pixel transfer on line 0.
+    const auto& pixels = bus.ppu.getFramebuffer();
+    require(pixels[0][0] == 1 && pixels[0][1] == 2 && pixels[0][2] == 0,
+            "background pixels should combine both tile bitplanes");
+
+    bus.write(0xFF40, 0); // Signed tile addressing and alternate map.
+    bus.write(0x9C00, 0xFF);
+    bus.write(0x8FF0, 0x80);
+    bus.write(0xFF40, 0x89);
+    require(bus.ppu.getTileAddress(0xFF) == 0x8FF0, "signed tile address should use 0x9000 base");
+    require(bus.ppu.getBackgroundPixel(0, 0) == 1, "alternate map should use signed tile data");
+    bus.write(0xFF43, 255);
+    require(bus.ppu.getBackgroundPixel(1, 0) == 1, "background scroll should wrap at 256 pixels");
+    bus.write(0xFF47, 0xFF);
+    require(bus.ppu.getBackgroundPixel(1, 0) == 3, "background should apply BGP palette");
+}
+
 void testDebuggerTraceToggle() {
     Debugger debugger;
     std::ostringstream captured;
@@ -156,6 +215,8 @@ int main() {
     testJoypadReadWrite();
     testTimerRegistersAndDivider();
     testTimerIncrementOverflowAndInterrupt();
+    testLcdTimingAndInterrupts();
+    testBackgroundRendering();
     testDebuggerTraceToggle();
     std::cout << "All CPU tests passed.\n";
     return EXIT_SUCCESS;

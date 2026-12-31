@@ -4,7 +4,7 @@
 int main() {
     GameBoy gameboy;
 
-    if (!gameboy.loadROM("../Emulator/roms/hello-world.gb")) {
+    if (!gameboy.loadROM("../Emulator/roms/tetris.gb")) {
         std::cerr << "Failed to load ROM\n";
         return 1;
     }

@@ -1,9 +1,11 @@
 #pragma once
+
 #include <array>
 #include <cstdint>
 #include "../joypad/Joypad.h"
 #include "../timer/Timer.h"
 #include "../cartridge/Cartridge.h"
+#include "../ppu/PPU.h"
 
 enum class MemoryType : uint8_t {
     ROM0 = 0,
@@ -25,14 +27,14 @@ public:
     uint8_t read(uint16_t address);
     void write(uint16_t address, uint8_t value);
     void tickTimer(uint64_t machineCycles);
+    void tickDevices(uint64_t machineCycles);
     Joypad joypad;
     Timer timer;
     Cartridge cartridge;
+    PPU ppu;
 
 private:
     static MemoryType getMemoryType(uint16_t address);
-
-    std::array<uint8_t, 0x2000> VRAM{};
 
     std::array<uint8_t, 0x1000> WRAM0{};
     std::array<uint8_t, 0x1000> WRAMX{};

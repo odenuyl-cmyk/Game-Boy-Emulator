@@ -43,6 +43,11 @@
 			"language" : "CXX",
 			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Emulator/memory/Bus.cpp"
 		},
+		"CMakeFiles/GB_Emulator_cpu_tests.dir/Emulator/ppu/PPU.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/Users/toogo/CLionProjects/GB_Emulator/Emulator/ppu/PPU.cpp"
+		},
 		"CMakeFiles/GB_Emulator_cpu_tests.dir/Emulator/timer/Timer.cpp.obj" : 
 		{
 			"language" : "CXX",

@@ -16,29 +16,41 @@ bool GameBoy::loadROM(const std::string& path) {
 bool GameBoy::start() {
     Engine::init(1000, "GameBoy Emulator");
     Engine::frameRate(60);
+    auto gbTexture = Engine::makeTexture("../Graphics_Engine/assets/textures/gameboy.png");
 
-    unsigned int gbTextureID = Engine::makeTexture("../Graphics_Engine/assets/textures/gameboy.png");
     constexpr uint64_t cyclesPerFrame = 17556;
     uint64_t nextFrameCycles = cyclesPerFrame;
     debugger.enabled = false;
-    uint64_t frames = 0;
+    constexpr rgb_t shades[] = {
+        {1, 0.8, 1, 1}, {0.67f, 0.17f, 0.37f, 1},
+        {0.9f, 0.33f, 0.33f, 1}, {0.3f, .5, 0.5f, 1}
+    };
+    constexpr float pixelWidth = 0.4f / PPU::WIDTH;
+    constexpr float pixelHeight = 0.36f / PPU::HEIGHT;
 
     while (!Engine::shouldClose()) {
         Engine::beginFrame();
         for (const auto& [key, button] : control_map) {
             bus.joypad.setButtonPressed(button, Engine::keyHeld(key));
         }
-        Engine::background(Engine::Color::WHITE);
-        Engine::drawImage(gbTextureID, 0.1f, 0.1f, 0.8, 0.8f);
-        Engine::drawText(std::to_string(frames), 0.5, 0.9, 20, Engine::Color::BLACK);
+        Engine::background(Engine::Color::INDIGO);
 
         while (cpu.getCycles() < nextFrameCycles) {
             const auto before = cpu.getCycles();
             cpu.step();
-            bus.tickTimer(cpu.getCycles() - before);
+            bus.tickDevices(cpu.getCycles() - before);
         }
         nextFrameCycles += cyclesPerFrame;
-        frames += 1;
+
+        Engine::drawImage(gbTexture, -0.2f, -0.1f, 1.4f, 1.3f);
+
+        const auto& pixels = bus.ppu.getFramebuffer();
+        for (int y = 0; y < PPU::HEIGHT; ++y) {
+            for (int x = 0; x < PPU::WIDTH; ++x) {
+                Engine::drawRect(0.3f + x * pixelWidth, 0.18f + y * pixelHeight,
+                                 pixelWidth, pixelHeight, shades[pixels[y][x]]);
+            }
+        }
 
         Engine::endFrame();
     }

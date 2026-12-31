@@ -50,12 +50,16 @@ uint8_t Bus::read(uint16_t address) {
         return timer.readRegister(address);
     }
 
+    if ((address >= 0xFF40 && address <= 0xFF45) || address == 0xFF47) {
+        return ppu.readRegister(address);
+    }
+
     switch (getMemoryType(address)) {
         case MemoryType::ROM0:
         case MemoryType::ROMX:
             return cartridge.read(address);
         case MemoryType::VRAM:
-            return VRAM[address - 0x8000];
+            return ppu.readVRAM(address);
         case MemoryType::EXT_RAM:
             return cartridge.read(address);
         case MemoryType::WRAM0:
@@ -91,6 +95,11 @@ void Bus::write(uint16_t address, uint8_t value) {
         return;
     }
 
+    if ((address >= 0xFF40 && address <= 0xFF45) || address == 0xFF47) {
+        IO[0x0F] |= ppu.writeRegister(address, value);
+        return;
+    }
+
     switch (getMemoryType(address)) {
         case MemoryType::ROM0:
         case MemoryType::ROMX:
@@ -98,7 +107,7 @@ void Bus::write(uint16_t address, uint8_t value) {
             cartridge.write(address, value);
             break;
         case MemoryType::VRAM:
-            VRAM[address - 0x8000] = value;
+            ppu.writeVRAM(address, value);
             break;
         case MemoryType::WRAM0:
             WRAM0[address - 0xC000] = value;
@@ -133,4 +142,9 @@ void Bus::tickTimer(uint64_t machineCycles) {
     if (timer.tick(machineCycles)) {
         IO[0x0F] |= 0x04; // request the timer interrupt (IF bit 2)
     }
+}
+
+void Bus::tickDevices(uint64_t machineCycles) {
+    tickTimer(machineCycles);
+    IO[0x0F] |= ppu.tick(machineCycles);
 }

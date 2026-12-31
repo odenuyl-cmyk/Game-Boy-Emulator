@@ -9,5 +9,9 @@ build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\joypad\Joypad.cpp.obj: dynde
 
 build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\memory\Bus.cpp.obj: dyndep
 
+build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\ppu\PPU.cpp.obj: dyndep
+
+build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\cartridge\Cartridge.cpp.obj: dyndep
+
 build CMakeFiles\GB_Emulator_cpu_tests.dir\Emulator\timer\Timer.cpp.obj: dyndep
 
