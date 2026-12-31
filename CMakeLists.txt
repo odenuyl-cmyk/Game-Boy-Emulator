@@ -12,9 +12,14 @@ project(GB_Emulator)
 
 set(CMAKE_CXX_STANDARD 20)
 
+if(EXISTS "${CMAKE_SOURCE_DIR}/.local-deps/prefix")
+    list(PREPEND CMAKE_PREFIX_PATH "${CMAKE_SOURCE_DIR}/.local-deps/prefix")
+endif()
+
 find_package(glfw3 CONFIG REQUIRED)
 find_package(glad CONFIG REQUIRED)
 find_package(OpenGL REQUIRED)
+find_path(STB_INCLUDE_DIR stb_image.h REQUIRED)
 
 #include_directories(Graphics_Engine/include)
 #include_directories(Graphics_Engine/sample_projects/game_of_life)
@@ -62,6 +67,7 @@ add_executable(GB_Emulator
         Emulator/cartridge/Cartridge.h)
 
 target_include_directories(GB_Emulator PRIVATE
+        "${STB_INCLUDE_DIR}"
         Graphics_Engine/include
         Graphics_Engine/src)
 target_compile_definitions(GB_Emulator PRIVATE
@@ -71,7 +77,8 @@ target_link_libraries(GB_Emulator PRIVATE
         glad::glad
         OpenGL::GL)
 
-if(WIN32)
+get_target_property(GLFW_TARGET_TYPE glfw TYPE)
+if(WIN32 AND GLFW_TARGET_TYPE STREQUAL "SHARED_LIBRARY")
     add_custom_command(TARGET GB_Emulator POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "$<TARGET_FILE:glfw>"
