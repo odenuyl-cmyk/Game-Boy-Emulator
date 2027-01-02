@@ -192,6 +192,98 @@ void testBackgroundRendering() {
     require(bus.ppu.getBackgroundPixel(1, 0) == 3, "background should apply BGP palette");
 }
 
+void testWindowRendering() {
+    Bus bus;
+    bus.write(0xFF40, 0);
+    bus.write(0xFF47, 0xE4);
+    bus.write(0x8000, 0xFF); // Background tile, first row is color 1.
+    bus.write(0x8011, 0x80); // Window tile, first pixel is color 2.
+    bus.write(0x8012, 0x80); // Second row's first pixel is color 3.
+    bus.write(0x8013, 0x80);
+    bus.write(0x9C00, 1);
+    bus.write(0xFF4A, 1);
+    bus.write(0xFF4B, 15);
+    require(bus.read(0xFF4A) == 1 && bus.read(0xFF4B) == 15, "window position registers should read back");
+    bus.write(0xFF40, 0xF1);
+    bus.tickDevices(114 + 63);
+    const auto& pixels = bus.ppu.getFramebuffer();
+    require(pixels[0][0] == 1 && pixels[1][0] == 0 && pixels[1][8] == 2,
+            "window should start at WX minus 7 on the WY line");
+    bus.write(0xFF40, 0xD1); // Hide window for one line.
+    bus.tickDevices(114);
+    bus.write(0xFF40, 0xF1);
+    bus.tickDevices(114);
+    require(pixels[3][8] == 3, "window row counter should pause while hidden");
+}
+
+void testSpriteRendering() {
+    Bus bus;
+    bus.write(0xFF40, 0);
+    bus.write(0xFF47, 0xFF); // All background shades are black.
+    bus.write(0xFF48, 0xE4);
+    bus.write(0x8000, 0x80); // Background color ID 1 at x=0 only.
+    bus.write(0x8011, 0xFF); // Sprite tile color ID 2 across the row.
+    bus.write(0xFE00, 16);
+    bus.write(0xFE01, 8);
+    bus.write(0xFE02, 1);
+    bus.write(0xFE03, 0x80); // Behind nonzero background IDs.
+    bus.write(0xFF40, 0x93);
+    bus.tickDevices(63);
+    const auto& pixels = bus.ppu.getFramebuffer();
+    require(pixels[0][0] == 3 && pixels[0][1] == 2, "sprite priority should use background color IDs");
+
+    bus.write(0xFF40, 0);
+    bus.write(0x803F, 0x80); // Bottom row of tile 3.
+    bus.write(0xFE02, 3); // 8x16 mode ignores the low tile bit.
+    bus.write(0xFE03, 0x60); // Flip both axes.
+    bus.write(0xFF40, 0x97);
+    bus.tickDevices(63);
+    require(pixels[0][7] == 2, "8x16 sprites should honor tile pairing and flips");
+}
+
+void testSpriteSelectionAndDMA() {
+    Bus bus;
+    bus.write(0xFF40, 0);
+    bus.write(0xFF47, 0xE4);
+    bus.write(0xFF48, 0xE4);
+    bus.write(0x8010, 0xFF);
+    // The first ten sprites overlap line 0 but are off the left edge.
+    for (int i = 0; i < 11; ++i) {
+        bus.write(0xC000 + i * 4, 16);
+        bus.write(0xC001 + i * 4, i == 10 ? 8 : 0);
+        bus.write(0xC002 + i * 4, 1);
+    }
+    bus.write(0xFF46, 0xC0);
+    require(bus.read(0xFE29) == 8 && bus.read(0xFF46) == 0xC0, "DMA should populate OAM and retain its page");
+    bus.write(0xFF40, 0x93);
+    bus.tickDevices(63);
+    require(bus.ppu.getFramebuffer()[0][0] == 0, "only the first ten overlapping sprites should be selected");
+}
+
+void testSpritePriorityAndPalettes() {
+    Bus bus;
+    bus.write(0xFF40, 0);
+    bus.write(0xFF48, 0xFC); // Sprite color 1 maps to shade 3.
+    bus.write(0xFF49, 0xE4); // Identity palette.
+    bus.write(0x8010, 0xFF);
+    bus.write(0x8021, 0xFF);
+    bus.write(0xFE00, 16);
+    bus.write(0xFE01, 9);
+    bus.write(0xFE02, 1);
+    bus.write(0xFE04, 16);
+    bus.write(0xFE05, 8);
+    bus.write(0xFE06, 2);
+    bus.write(0xFE07, 0x10); // Palette 1.
+    bus.write(0xFF40, 0x93);
+    bus.tickDevices(63);
+    require(bus.ppu.getFramebuffer()[0][1] == 2, "smaller sprite X should win and use its palette");
+    bus.write(0xFF40, 0);
+    bus.write(0xFE01, 8); // Equal X: the first OAM entry wins.
+    bus.write(0xFF40, 0x93);
+    bus.tickDevices(63);
+    require(bus.ppu.getFramebuffer()[0][1] == 3, "equal X should use OAM order");
+}
+
 void testDebuggerTraceToggle() {
     Debugger debugger;
     std::ostringstream captured;
@@ -217,6 +309,10 @@ int main() {
     testTimerIncrementOverflowAndInterrupt();
     testLcdTimingAndInterrupts();
     testBackgroundRendering();
+    testWindowRendering();
+    testSpriteRendering();
+    testSpriteSelectionAndDMA();
+    testSpritePriorityAndPalettes();
     testDebuggerTraceToggle();
     std::cout << "All CPU tests passed.\n";
     return EXIT_SUCCESS;

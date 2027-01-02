@@ -28,6 +28,7 @@ public:
     void write(uint16_t address, uint8_t value);
     void tickTimer(uint64_t machineCycles);
     void tickDevices(uint64_t machineCycles);
+    void performOAMDMA(uint8_t sourcePage);
     Joypad joypad;
     Timer timer;
     Cartridge cartridge;
@@ -38,8 +39,6 @@ private:
 
     std::array<uint8_t, 0x1000> WRAM0{};
     std::array<uint8_t, 0x1000> WRAMX{};
-
-    std::array<uint8_t, 0xA0> OAM{};
 
     std::array<uint8_t, 0x80> IO{};
 
